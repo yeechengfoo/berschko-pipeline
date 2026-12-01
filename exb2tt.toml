@@ -1,11 +1,11 @@
 [[import]]
 format = "exmaralda"
-path = "./data/1/SeiKo/"
+path = "./data/1/BerSchKo/"
 config = {}
 
 [[export]]
 format = "sequence"
-path = "./data/2/SeiKo/"
+path = "./data/2/BerSchKo/"
 
 [export.config]
 component = { ctype = "Ordering", layer = "annis", name = "ctok_part" }

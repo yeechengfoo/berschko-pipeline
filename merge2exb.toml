@@ -1,16 +1,16 @@
 [[import]]
 format = "exmaralda"
-path = "./data/1/SeiKo/"
+path = "./data/1/BerSchKo/"
 config = {}
 
 [[import]]
 format = "treetagger"
-path = "./data/3/SeiKo-pos/"
+path = "./data/3/BerSchKo-pos/"
 config = {}
 
 [[import]]
 format = "treetagger"
-path = "./data/3/SeiKo-lemma/"
+path = "./data/3/BerSchKo-lemma/"
 config = {}
 
 [[graph_op]]
@@ -23,7 +23,7 @@ fallback_start = 0
 action = "enumerate"
 
 [graph_op.config]
-queries = ["pos @* doc @* node_name=/SeiKo-pos/"]
+queries = ["pos @* doc @* node_name=/BerSchKo-pos/"]
 target = 1
 by = [2]
 label = "pos::i"
@@ -32,7 +32,7 @@ label = "pos::i"
 action = "enumerate"
 
 [graph_op.config]
-queries = ["lemma @* doc @* node_name=/SeiKo-lemma/"]
+queries = ["lemma @* doc @* node_name=/BerSchKo-lemma/"]
 target = 1
 by = [2]
 label = "lemma::i"
@@ -41,7 +41,7 @@ label = "lemma::i"
 action = "enumerate"
 
 [graph_op.config]
-queries = ["ctok_part @* doc @* node_name=/SeiKo/"]
+queries = ["ctok_part @* doc @* node_name=/BerSchKo/"]
 target = 1
 by = [2]
 label = "part::i"
@@ -117,14 +117,14 @@ rule_file = "copy-pos-lemma.toml"
 action = "revise"
 
 [graph_op.config]
-remove_subgraph = ["SeiKo-pos", "SeiKo-lemma"]
+remove_subgraph = ["BerSchKo-pos", "BerSchKo-lemma"]
 
 [[graph_op.config.node_annos]]
 from = "part::i"
 
 [[export]]
 format = "exmaralda"
-path = "./data/4/SeiKo"
+path = "./data/4/BerSchKo"
 
 [export.config]
 tier_order = ["INT::v", "INT::tok_int", "v", "tok_part", "com", "coord", "unit", "unit2", "subclause", "subclause2", "excl", "PART_CLEAN::ctok_part", "PART_CLEAN::unit", "PART_CLEAN::auto_lemma", "PART_CLEAN::auto_pos", "PART_CLEAN::lemma", "PART_CLEAN::pos", "PART_CLEAN::cons", "PART_CLEAN::cons2", "PART_CLEAN::stage", "PART_CLEAN::stage2", "PART_CLEAN::ngr", "PART_CLEAN::kern"] 
