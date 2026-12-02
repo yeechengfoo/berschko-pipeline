@@ -9,7 +9,7 @@ path = "./data/meta/"
 
 [import.config]
 identifier = "filename"
-delimiter = ";"
+delimiter = ","
 
 [[graph_op]]
 action = "map"
@@ -72,19 +72,20 @@ remove = [1]
 "PART_CLEAN" = "clean"
 "A02" = "part"
 "A04" = "part"
-"A05" = "part"
+"A016" = "part"
 "B01" = "part"
 "B02" = "part"
+"B003" = "part"
 "B07" = "part"
 "B08" = "part"
 "B09" = "part"
 "B10" = "part"
 "B11" = "part"
-"C01" = "part"
-"C02" = "part"
-"C03" = "part"
-"C04" = "part"
-"C05" = "part"
+"C006" = "part"
+"C007" = "part"
+"C009" = "part"
+"D014" = "part"
+"E024" = "part"
 "D01" = "part"
 "D02" = "part"
 "D03" = "part"
@@ -240,4 +241,35 @@ path = "./data/5_annis/"
 
 [export.config]
 zip = true
-guess_vis = true
+add_vis = """
+[context]
+default = 5
+sizes = [1, 2, 3, 5, 10, 25, 50]
+max = 100
+segmentation = "ctok_part"
+
+[view]
+page_size = 10
+base_text_segmentation = "ctok_part"
+
+[[visualizers]]
+element = "node"
+vis_type = "grid"
+display_name = "Key Word in Context"
+visibility = "permanent"
+
+[visualizers.mappings]
+annos = "/clean::ctok_part/"
+hide_tok = "true"
+
+[[visualizers]]
+element = "node"
+vis_type = "grid"
+display_name = "annotations"
+visibility = "hidden"
+
+[visualizers.mappings]
+annos = "/part::coord/,/part::excl/,/part::tok_part/,/part::unit/,/part::v/,/part::lay/,/clean::auto_lemma/,/clean::auto_pos/,/clean::ctok_part/,/clean::lemma/,/clean::pos/,/clean::unit/,/part::subclause/,/part::coordsc/,/part::coord2/,/part::unit2/,/part::subclause2/,/part::coordsc2/,/part:coord3/,/part::unit3/,/part::subclause3/,/part::coordsc3/"
+hide_tok = "true"
+show_ns = "false"
+"""
